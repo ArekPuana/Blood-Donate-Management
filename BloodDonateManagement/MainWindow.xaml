@@ -1,0 +1,316 @@
+<Window x:Class="BloodDonateManagement.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:BloodDonateManagement.ViewModels"
+        xmlns:vDash="clr-namespace:BloodDonateManagement.Views.Dashboard"
+        xmlns:vDonor="clr-namespace:BloodDonateManagement.Views.NguoiHienMau"
+        xmlns:vFacility="clr-namespace:BloodDonateManagement.Views.CoSoTiepNhan"
+        xmlns:vStaff="clr-namespace:BloodDonateManagement.Views.NhanVienYTe"
+        xmlns:vAccount="clr-namespace:BloodDonateManagement.Views.TaiKhoan"
+        xmlns:vCampaign="clr-namespace:BloodDonateManagement.Views.DotHienMau"
+        xmlns:vReg="clr-namespace:BloodDonateManagement.Views.DangKyHien"
+        xmlns:vExam="clr-namespace:BloodDonateManagement.Views.KetQuaKham"
+        xmlns:vBag="clr-namespace:BloodDonateManagement.Views.TuiMau"
+        xmlns:vCert="clr-namespace:BloodDonateManagement.Views.GiayChungNhan"
+        mc:Ignorable="d"
+        Title="Hệ Thống Quản Lý Hoạt Động Hiến Máu - BloodDonate" 
+        Height="800" Width="1300"
+        MinHeight="680" MinWidth="1050"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BgAppBrush}">
+
+    <Window.Resources>
+        <!-- DataTemplates for ViewModels -->
+        <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+            <vDash:DashboardView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:NguoiHienMauViewModel}">
+            <vDonor:NguoiHienMauView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:CoSoTiepNhanViewModel}">
+            <vFacility:CoSoTiepNhanView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:NhanVienYTeViewModel}">
+            <vStaff:NhanVienYTeView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:TaiKhoanViewModel}">
+            <vAccount:TaiKhoanView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:DotHienMauViewModel}">
+            <vCampaign:DotHienMauView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:DangKyHienViewModel}">
+            <vReg:DangKyHienView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:KetQuaKhamViewModel}">
+            <vExam:KetQuaKhamView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:TuiMauViewModel}">
+            <vBag:TuiMauView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:GiayChungNhanViewModel}">
+            <vCert:GiayChungNhanView/>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <!-- Sidebar Navigation Column -->
+            <ColumnDefinition Width="250"/>
+            <!-- Content & Header Column -->
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ================= SIDEBAR ================= -->
+        <Border Grid.Column="0" Background="{StaticResource BgSidebarBrush}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="70"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Brand Logo & App Name -->
+                <Border Grid.Row="0" BorderBrush="#334155" BorderThickness="0,0,0,1" Padding="20,0">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="38" Height="38" CornerRadius="8" Background="{StaticResource PrimaryBrush}" Margin="0,0,12,0">
+                            <Path Data="{StaticResource IconBloodDrop}" Fill="#FFFFFF" Width="20" Height="20" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="BLOOD DONATE" FontWeight="Bold" FontSize="15" Foreground="#FFFFFF"/>
+                            <TextBlock Text="Quản lý Hiến máu" FontSize="11" Foreground="#94A3B8"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Navigation Menu List -->
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="0,10,0,10">
+                    <StackPanel>
+                        <!-- Section 1: Nghiệp vụ chính -->
+                        <TextBlock Text="TỔNG QUAN &amp; NGHIỆP VỤ" FontSize="10.5" FontWeight="Bold" Foreground="#64748B" Margin="20,10,20,6"/>
+
+                        <!-- Dashboard -->
+                        <RadioButton Style="{StaticResource SidebarNavButton}" 
+                                     GroupName="SidebarNav"
+                                     IsChecked="{Binding ActiveMenu, Converter={StaticResource ComparisonToBoolConverter}, ConverterParameter=Dashboard, Mode=TwoWay}"
+                                     Command="{Binding NavigateCommand}" CommandParameter="Dashboard">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource IconDashboard}" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" Width="16" Height="16" Stretch="Uniform" Margin="0,0,12,0"/>
+                                <TextBlock Text="Tổng quan"/>
+                            </StackPanel>
+                        </RadioButton>
+
+                        <!-- Donors -->
+                        <RadioButton Style="{StaticResource SidebarNavButton}" 
+                                     GroupName="SidebarNav"
+                                     IsChecked="{Binding ActiveMenu, Converter={StaticResource ComparisonToBoolConverter}, ConverterParameter=NguoiHienMau, Mode=TwoWay}"
+                                     Command="{Binding NavigateCommand}" CommandParameter="NguoiHienMau">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource IconDonors}" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" Width="16" Height="16" Stretch="Uniform" Margin="0,0,12,0"/>
+                                <TextBlock Text="Người hiến máu"/>
+                            </StackPanel>
+                        </RadioButton>
+
+                        <!-- Campaigns -->
+                        <RadioButton Style="{StaticResource SidebarNavButton}" 
+                                     GroupName="SidebarNav"
+                                     IsChecked="{Binding ActiveMenu, Converter={StaticResource ComparisonToBoolConverter}, ConverterParameter=DotHienMau, Mode=TwoWay}"
+                                     Command="{Binding NavigateCommand}" CommandParameter="DotHienMau">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource IconCampaign}" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" Width="16" Height="16" Stretch="Uniform" Margin="0,0,12,0"/>
+                                <TextBlock Text="Đợt hiến máu"/>
+                            </StackPanel>
+                        </RadioButton>
+
+                        <!-- Registrations -->
+                        <RadioButton Style="{StaticResource SidebarNavButton}" 
+                                     GroupName="SidebarNav"
+                                     IsChecked="{Binding ActiveMenu, Converter={StaticResource ComparisonToBoolConverter}, ConverterParameter=DangKyHien, Mode=TwoWay}"
+                                     Command="{Binding NavigateCommand}" CommandParameter="DangKyHien">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource IconRegistration}" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" Width="16" Height="16" Stretch="Uniform" Margin="0,0,12,0"/>
+                                <TextBlock Text="Đăng ký hiến"/>
+                            </StackPanel>
+                        </RadioButton>
+
+                        <!-- Health Examination -->
+                        <RadioButton Style="{StaticResource SidebarNavButton}" 
+                                     GroupName="SidebarNav"
+                                     IsChecked="{Binding ActiveMenu, Converter={StaticResource ComparisonToBoolConverter}, ConverterParameter=KetQuaKham, Mode=TwoWay}"
+                                     Command="{Binding NavigateCommand}" CommandParameter="KetQuaKham">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource IconExam}" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" Width="16" Height="16" Stretch="Uniform" Margin="0,0,12,0"/>
+                                <TextBlock Text="Khám sàng lọc"/>
+                            </StackPanel>
+                        </RadioButton>
+
+                        <!-- Blood Bag Storage -->
+                        <RadioButton Style="{StaticResource SidebarNavButton}" 
+                                     GroupName="SidebarNav"
+                                     IsChecked="{Binding ActiveMenu, Converter={StaticResource ComparisonToBoolConverter}, ConverterParameter=TuiMau, Mode=TwoWay}"
+                                     Command="{Binding NavigateCommand}" CommandParameter="TuiMau">
+                            <Grid Width="185">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                                    <Path Data="{StaticResource IconBloodBag}" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" Width="16" Height="16" Stretch="Uniform" Margin="0,0,12,0"/>
+                                    <TextBlock Text="Kho túi máu"/>
+                                </StackPanel>
+                                <!-- Expiring badge -->
+                                <Border Background="{StaticResource WarningBrush}" CornerRadius="10" Padding="6,1" HorizontalAlignment="Right"
+                                        Visibility="{Binding ExpiringBagAlertCount, Converter={StaticResource NullToVisConverter}}">
+                                    <TextBlock Text="{Binding ExpiringBagAlertCount}" FontSize="10.5" FontWeight="Bold" Foreground="#FFFFFF"/>
+                                </Border>
+                            </Grid>
+                        </RadioButton>
+
+                        <!-- Certificates -->
+                        <RadioButton Style="{StaticResource SidebarNavButton}" 
+                                     GroupName="SidebarNav"
+                                     IsChecked="{Binding ActiveMenu, Converter={StaticResource ComparisonToBoolConverter}, ConverterParameter=GiayChungNhan, Mode=TwoWay}"
+                                     Command="{Binding NavigateCommand}" CommandParameter="GiayChungNhan">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource IconCertificate}" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" Width="16" Height="16" Stretch="Uniform" Margin="0,0,12,0"/>
+                                <TextBlock Text="Giấy chứng nhận"/>
+                            </StackPanel>
+                        </RadioButton>
+
+                        <!-- Section 2: Quản trị Hệ thống (Admin Only) -->
+                        <StackPanel Visibility="{Binding IsAdmin, Converter={StaticResource BoolToVisConverter}}">
+                            <TextBlock Text="QUẢN TRỊ HỆ THỐNG" FontSize="10.5" FontWeight="Bold" Foreground="#64748B" Margin="20,20,20,6"/>
+
+                            <!-- Facilities -->
+                            <RadioButton Style="{StaticResource SidebarNavButton}" 
+                                         GroupName="SidebarNav"
+                                         IsChecked="{Binding ActiveMenu, Converter={StaticResource ComparisonToBoolConverter}, ConverterParameter=CoSoTiepNhan, Mode=TwoWay}"
+                                         Command="{Binding NavigateCommand}" CommandParameter="CoSoTiepNhan">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Data="{StaticResource IconFacility}" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" Width="16" Height="16" Stretch="Uniform" Margin="0,0,12,0"/>
+                                    <TextBlock Text="Cơ sở tiếp nhận"/>
+                                </StackPanel>
+                            </RadioButton>
+
+                            <!-- Staff -->
+                            <RadioButton Style="{StaticResource SidebarNavButton}" 
+                                         GroupName="SidebarNav"
+                                         IsChecked="{Binding ActiveMenu, Converter={StaticResource ComparisonToBoolConverter}, ConverterParameter=NhanVienYTe, Mode=TwoWay}"
+                                         Command="{Binding NavigateCommand}" CommandParameter="NhanVienYTe">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Data="{StaticResource IconStaff}" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" Width="16" Height="16" Stretch="Uniform" Margin="0,0,12,0"/>
+                                    <TextBlock Text="Nhân viên y tế"/>
+                                </StackPanel>
+                            </RadioButton>
+
+                            <!-- User Accounts -->
+                            <RadioButton Style="{StaticResource SidebarNavButton}" 
+                                         GroupName="SidebarNav"
+                                         IsChecked="{Binding ActiveMenu, Converter={StaticResource ComparisonToBoolConverter}, ConverterParameter=TaiKhoan, Mode=TwoWay}"
+                                         Command="{Binding NavigateCommand}" CommandParameter="TaiKhoan">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Data="{StaticResource IconAccounts}" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" Width="16" Height="16" Stretch="Uniform" Margin="0,0,12,0"/>
+                                    <TextBlock Text="Tài khoản &amp; Quyền"/>
+                                </StackPanel>
+                            </RadioButton>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- Sidebar Footer (Logged in User info) -->
+                <Border Grid.Row="2" Background="#0F172A" Padding="16,14">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Width="36" Height="36" CornerRadius="18" Background="#334155" Margin="0,0,10,0">
+                            <Path Data="{StaticResource IconUser}" Fill="#94A3B8" Width="18" Height="18" Stretch="Uniform"/>
+                        </Border>
+
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding UserDisplayName}" FontWeight="SemiBold" FontSize="12.5" Foreground="#FFFFFF" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock Text="{Binding UserRoleDisplay}" FontSize="11" Foreground="#94A3B8" TextTrimming="CharacterEllipsis"/>
+                        </StackPanel>
+
+                        <Button Grid.Column="2" Width="30" Height="30" Background="Transparent" BorderThickness="0" Cursor="Hand" ToolTip="Đăng xuất"
+                                Command="{Binding LogoutCommand}">
+                            <Path Data="{StaticResource IconLogout}" Fill="#EF4444" Width="16" Height="16" Stretch="Uniform"/>
+                        </Button>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- ================= MAIN CONTENT AREA ================= -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <!-- Top Header Bar -->
+                <RowDefinition Height="64"/>
+                <!-- Page Content Body -->
+                <RowDefinition Height="*"/>
+                <!-- Bottom Toast Notification -->
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Top Header Bar -->
+            <Border Grid.Row="0" Background="#FFFFFF" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1" Padding="24,0">
+                <Grid VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Active Page Title -->
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding CurrentView.Title, FallbackValue='Tổng quan'}" FontSize="17" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                    </StackPanel>
+
+                    <!-- Header Right Tools -->
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <!-- Expiring Blood Bags Notification Pill -->
+                        <Border Background="{StaticResource WarningLightBrush}" CornerRadius="16" Padding="12,6" Margin="0,0,14,0" Cursor="Hand"
+                                Visibility="{Binding ExpiringBagAlertCount, Converter={StaticResource NullToVisConverter}}">
+                            <Border.InputBindings>
+                                <MouseBinding Gesture="LeftClick" Command="{Binding NavigateCommand}" CommandParameter="TuiMau"/>
+                            </Border.InputBindings>
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource IconWarning}" Fill="{StaticResource WarningBrush}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0"/>
+                                <TextBlock Text="{Binding ExpiringBagAlertCount, StringFormat='{}{0} túi máu sắp hết hạn'}" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource WarningBrush}"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- User Role Badge -->
+                        <Border Background="{StaticResource PrimaryAccentBrush}" CornerRadius="14" Padding="10,4">
+                            <TextBlock Text="{Binding UserRoleDisplay}" FontSize="11.5" FontWeight="SemiBold" Foreground="{StaticResource PrimaryBrush}"/>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Dynamic Content Control -->
+            <ContentControl Grid.Row="1" Content="{Binding CurrentView}"/>
+
+            <!-- Global Status Bar / Toast -->
+            <Border Grid.Row="2" Background="{StaticResource SuccessLightBrush}" BorderBrush="{StaticResource SuccessBrush}" BorderThickness="0,1,0,0" Padding="16,7"
+                    Visibility="{Binding CurrentView.StatusMessage, Converter={StaticResource NullToVisConverter}}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Path Data="{StaticResource IconCheck}" Fill="{StaticResource SuccessBrush}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,8,0"/>
+                        <TextBlock Text="{Binding CurrentView.StatusMessage}" Foreground="{StaticResource SuccessBrush}" FontWeight="Medium" FontSize="12.5" VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <Button Grid.Column="1" Width="22" Height="22" Background="Transparent" BorderThickness="0" Cursor="Hand" ToolTip="Đóng thông báo"
+                            Command="{Binding CurrentView.DismissStatusMessageCommand}" VerticalAlignment="Center">
+                        <Path Data="{StaticResource IconClose}" Fill="{StaticResource SuccessBrush}" Width="9" Height="9" Stretch="Uniform"/>
+                    </Button>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

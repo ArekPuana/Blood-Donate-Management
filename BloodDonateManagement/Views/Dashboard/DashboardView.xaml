@@ -1,0 +1,393 @@
+<UserControl x:Class="BloodDonateManagement.Views.Dashboard.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" 
+             d:DesignHeight="950" d:DesignWidth="1200">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="28,24,28,32">
+
+            <!-- Top Header & Actions -->
+            <Grid Margin="0,0,0,24">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="6" Height="24" Background="{StaticResource PrimaryBrush}" CornerRadius="3" Margin="0,0,10,0"/>
+                        <TextBlock Text="BẢNG ĐIỀU KHIỂN TỔNG QUAN" FontSize="22" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <TextBlock Text="Số liệu thống kê hoạt động hiến máu và kho máu được cập nhật theo thời gian thực từ CSDL." 
+                               FontSize="13.5" FontWeight="Normal" Foreground="{StaticResource TextSecondaryBrush}" Margin="16,6,0,0"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Style="{StaticResource SecondaryButton}" Command="{Binding RefreshCommand}" Padding="16,9">
+                        <Button.Content>
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource IconRefresh}" Fill="{StaticResource TextPrimaryBrush}" Width="15" Height="15" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Làm mới dữ liệu" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button.Content>
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+            <!-- 8 KPI STAT CARDS (2 Rows x 4 Columns) -->
+            <UniformGrid Columns="4" Margin="-8,0,-8,20">
+
+                <!-- KPI 1: Tổng người hiến -->
+                <Border Style="{StaticResource KpiCardStyle}" Cursor="Hand" ToolTip="Nhấp để xem danh sách Người hiến máu">
+                    <Border.InputBindings>
+                        <MouseBinding Gesture="LeftClick" Command="{Binding NavigateCommand}" CommandParameter="NguoiHienMau"/>
+                    </Border.InputBindings>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                            <TextBlock Text="TỔNG NGƯỜI HIẾN" FontSize="11.5" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}"/>
+                            <TextBlock Text="{Binding Summary.TongNguoiHien, StringFormat='{}{0:N0}'}" FontSize="26" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,4,0,2"/>
+                            <TextBlock Text="Người hiến đã lưu hồ sơ" FontSize="12" FontWeight="Medium" Foreground="{StaticResource TextMutedBrush}"/>
+                        </StackPanel>
+                        <Border Grid.Column="1" Width="48" Height="48" CornerRadius="10" Background="#FFE4E6" BorderBrush="#FECDD3" BorderThickness="1" VerticalAlignment="Center">
+                            <Path Data="{StaticResource IconDonors}" Fill="#BE123C" Width="24" Height="24" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!-- KPI 2: Tổng đợt hiến -->
+                <Border Style="{StaticResource KpiCardStyle}" Cursor="Hand" ToolTip="Nhấp để xem danh sách Đợt hiến máu">
+                    <Border.InputBindings>
+                        <MouseBinding Gesture="LeftClick" Command="{Binding NavigateCommand}" CommandParameter="DotHienMau"/>
+                    </Border.InputBindings>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                            <TextBlock Text="TỔNG ĐỢT HIẾN" FontSize="11.5" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}"/>
+                            <TextBlock Text="{Binding Summary.TongDotHien, StringFormat='{}{0:N0}'}" FontSize="26" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,4,0,2"/>
+                            <TextBlock Text="{Binding Summary.DotDangDienRa, StringFormat='{}Đang diễn ra: {0}'}" FontSize="12" FontWeight="Bold" Foreground="{StaticResource SuccessBrush}"/>
+                        </StackPanel>
+                        <Border Grid.Column="1" Width="48" Height="48" CornerRadius="10" Background="#DBEAFE" BorderBrush="#BFDBFE" BorderThickness="1" VerticalAlignment="Center">
+                            <Path Data="{StaticResource IconCampaign}" Fill="#1D4ED8" Width="24" Height="24" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!-- KPI 3: Tổng lượt đăng ký -->
+                <Border Style="{StaticResource KpiCardStyle}" Cursor="Hand" ToolTip="Nhấp để xem danh sách Đăng ký hiến">
+                    <Border.InputBindings>
+                        <MouseBinding Gesture="LeftClick" Command="{Binding NavigateCommand}" CommandParameter="DangKyHien"/>
+                    </Border.InputBindings>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                            <TextBlock Text="TỔNG LƯỢT ĐĂNG KÝ" FontSize="11.5" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}"/>
+                            <TextBlock Text="{Binding Summary.TongLuotDangKy, StringFormat='{}{0:N0}'}" FontSize="26" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" Margin="0,4,0,2"/>
+                            <TextBlock Text="Toàn bộ các đợt hiến" FontSize="12" FontWeight="Medium" Foreground="{StaticResource TextMutedBrush}"/>
+                        </StackPanel>
+                        <Border Grid.Column="1" Width="48" Height="48" CornerRadius="10" Background="#EDE9FE" BorderBrush="#DDD6FE" BorderThickness="1" VerticalAlignment="Center">
+                            <Path Data="{StaticResource IconRegistration}" Fill="#6D28D9" Width="24" Height="24" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!-- KPI 4: Đã hiến thành công -->
+                <Border Style="{StaticResource KpiCardStyle}" Cursor="Hand" ToolTip="Nhấp để xem danh sách Đã hiến thành công">
+                    <Border.InputBindings>
+                        <MouseBinding Gesture="LeftClick" Command="{Binding NavigateCommand}" CommandParameter="DangKyHien"/>
+                    </Border.InputBindings>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                            <TextBlock Text="ĐÃ HIẾN THÀNH CÔNG" FontSize="11.5" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}"/>
+                            <TextBlock Text="{Binding Summary.SoNguoiDaHien, StringFormat='{}{0:N0}'}" FontSize="26" FontWeight="Bold" Foreground="{StaticResource SuccessBrush}" Margin="0,4,0,2"/>
+                            <TextBlock Text="Lượt đã lấy máu an toàn" FontSize="12" FontWeight="Medium" Foreground="{StaticResource TextMutedBrush}"/>
+                        </StackPanel>
+                        <Border Grid.Column="1" Width="48" Height="48" CornerRadius="10" Background="#DCFCE7" BorderBrush="#BBF7D0" BorderThickness="1" VerticalAlignment="Center">
+                            <Path Data="{StaticResource IconCheck}" Fill="{StaticResource SuccessBrush}" Width="24" Height="24" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!-- KPI 5: Đủ điều kiện chờ hiến -->
+                <Border Style="{StaticResource KpiCardStyle}" Cursor="Hand" ToolTip="Nhấp để xem danh sách Khám sàng lọc">
+                    <Border.InputBindings>
+                        <MouseBinding Gesture="LeftClick" Command="{Binding NavigateCommand}" CommandParameter="KetQuaKham"/>
+                    </Border.InputBindings>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                            <TextBlock Text="ĐỦ ĐIỀU KIỆN KHÁM" FontSize="11.5" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}"/>
+                            <TextBlock Text="{Binding Summary.SoNguoiDuDieuKien, StringFormat='{}{0:N0}'}" FontSize="26" FontWeight="Bold" Foreground="{StaticResource SecondaryBrush}" Margin="0,4,0,2"/>
+                            <TextBlock Text="Chờ tiếp nhận lấy máu" FontSize="12" FontWeight="Medium" Foreground="{StaticResource TextMutedBrush}"/>
+                        </StackPanel>
+                        <Border Grid.Column="1" Width="48" Height="48" CornerRadius="10" Background="#CFFAFE" BorderBrush="#A5F3FC" BorderThickness="1" VerticalAlignment="Center">
+                            <Path Data="{StaticResource IconExam}" Fill="#0E7490" Width="24" Height="24" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!-- KPI 6: Túi máu đang lưu trữ -->
+                <Border Style="{StaticResource KpiCardStyle}" Cursor="Hand" ToolTip="Nhấp để xem Kho túi máu">
+                    <Border.InputBindings>
+                        <MouseBinding Gesture="LeftClick" Command="{Binding NavigateCommand}" CommandParameter="TuiMau"/>
+                    </Border.InputBindings>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                            <TextBlock Text="TÚI MÁU ĐANG LƯU TRỮ" FontSize="11.5" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}"/>
+                            <TextBlock Text="{Binding Summary.SoTuiMauDangLuuTru, StringFormat='{}{0:N0}'}" FontSize="26" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" Margin="0,4,0,2"/>
+                            <TextBlock Text="Sẵn sàng cấp phát" FontSize="12" FontWeight="Medium" Foreground="{StaticResource TextMutedBrush}"/>
+                        </StackPanel>
+                        <Border Grid.Column="1" Width="48" Height="48" CornerRadius="10" Background="#FEE2E2" BorderBrush="#FECACA" BorderThickness="1" VerticalAlignment="Center">
+                            <Path Data="{StaticResource IconBloodBag}" Fill="{StaticResource PrimaryBrush}" Width="24" Height="24" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!-- KPI 7: Túi máu sắp hết hạn (cảnh báo) -->
+                <Border Style="{StaticResource KpiCardStyle}" Cursor="Hand" ToolTip="Nhấp để xử lý túi máu sắp hết hạn">
+                    <Border.InputBindings>
+                        <MouseBinding Gesture="LeftClick" Command="{Binding NavigateCommand}" CommandParameter="TuiMau"/>
+                    </Border.InputBindings>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                            <TextBlock Text="SẮP HẾT HẠN (≤ 7 NGÀY)" FontSize="11.5" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}"/>
+                            <TextBlock Text="{Binding Summary.SoTuiMauSapHetHan, StringFormat='{}{0:N0}'}" FontSize="26" FontWeight="Bold" Foreground="{StaticResource WarningBrush}" Margin="0,4,0,2"/>
+                            <TextBlock Text="Cần ưu tiên sử dụng" FontSize="12" FontWeight="Bold" Foreground="{StaticResource WarningBrush}"/>
+                        </StackPanel>
+                        <Border Grid.Column="1" Width="48" Height="48" CornerRadius="10" Background="#FFEDD5" BorderBrush="#FED7AA" BorderThickness="1" VerticalAlignment="Center">
+                            <Path Data="{StaticResource IconWarning}" Fill="{StaticResource WarningBrush}" Width="24" Height="24" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!-- KPI 8: Túi máu đã hết hạn -->
+                <Border Style="{StaticResource KpiCardStyle}" Cursor="Hand" ToolTip="Nhấp để xử lý túi máu đã hết hạn">
+                    <Border.InputBindings>
+                        <MouseBinding Gesture="LeftClick" Command="{Binding NavigateCommand}" CommandParameter="TuiMau"/>
+                    </Border.InputBindings>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                            <TextBlock Text="TÚI MÁU ĐÃ HẾT HẠN" FontSize="11.5" FontWeight="Bold" Foreground="{StaticResource TextSecondaryBrush}"/>
+                            <TextBlock Text="{Binding Summary.SoTuiMauHetHan, StringFormat='{}{0:N0}'}" FontSize="26" FontWeight="Bold" Foreground="#991B1B" Margin="0,4,0,2"/>
+                            <TextBlock Text="Cần xử lý hủy theo quy định" FontSize="12" FontWeight="Bold" Foreground="#991B1B"/>
+                        </StackPanel>
+                        <Border Grid.Column="1" Width="48" Height="48" CornerRadius="10" Background="#FFE4E6" BorderBrush="#FECDD3" BorderThickness="1" VerticalAlignment="Center">
+                            <Path Data="{StaticResource IconTrash}" Fill="#991B1B" Width="24" Height="24" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </Grid>
+                </Border>
+
+            </UniformGrid>
+
+            <!-- MIDDLE SECTION: CHARTS & BREAKDOWNS (3 Columns) -->
+            <Grid Margin="0,0,0,24">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.2*"/>
+                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition Width="1*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Column 1: Blood Group Distribution Card -->
+                <Border Grid.Column="0" Style="{StaticResource CardStyle}" Margin="0,0,10,0">
+                    <StackPanel>
+                        <DockPanel Margin="0,0,0,16">
+                            <Border Width="4" Height="16" Background="{StaticResource PrimaryBrush}" CornerRadius="2" Margin="0,0,8,0" DockPanel.Dock="Left"/>
+                            <TextBlock Text="CƠ CẤU NGƯỜI HIẾN THEO NHÓM MÁU" FontSize="14" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+                        </DockPanel>
+
+                        <ItemsControl ItemsSource="{Binding Summary.NhomMauStats}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,6,0,8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="65"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="90"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Border Grid.Column="0" Background="#FEE2E2" BorderBrush="#FECACA" BorderThickness="1" CornerRadius="5" Padding="8,3" HorizontalAlignment="Left">
+                                            <TextBlock Text="{Binding NhomMau}" FontWeight="Bold" Foreground="#B91C1C" FontSize="13" HorizontalAlignment="Center"/>
+                                        </Border>
+                                        <ProgressBar Grid.Column="1" Height="12" Value="{Binding TiLePhanTram}" Maximum="100" 
+                                                     Foreground="{StaticResource PrimaryBrush}" Background="#E2E8F0" VerticalAlignment="Center" Margin="10,0"/>
+                                        <TextBlock Grid.Column="2" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                            <TextBlock.Text>
+                                                <MultiBinding StringFormat="{}{0} ({1}%)">
+                                                    <Binding Path="SoLuong"/>
+                                                    <Binding Path="TiLePhanTram"/>
+                                                </MultiBinding>
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <!-- Column 2: Registration Status Breakdown -->
+                <Border Grid.Column="1" Style="{StaticResource CardStyle}" Margin="6,0,6,0">
+                    <StackPanel>
+                        <DockPanel Margin="0,0,0,16">
+                            <Border Width="4" Height="16" Background="{StaticResource SecondaryBrush}" CornerRadius="2" Margin="0,0,8,0" DockPanel.Dock="Left"/>
+                            <TextBlock Text="TRẠNG THÁI ĐĂNG KÝ" FontSize="14" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+                        </DockPanel>
+
+                        <ItemsControl ItemsSource="{Binding Summary.TrangThaiDangKyStats}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,5,0,7">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Border Grid.Column="0" Background="{Binding TrangThai, Converter={StaticResource StatusBrushConverter}, ConverterParameter=Background}" 
+                                                BorderBrush="{Binding TrangThai, Converter={StaticResource StatusBrushConverter}, ConverterParameter=Border}"
+                                                BorderThickness="1"
+                                                CornerRadius="5" Padding="10,4" HorizontalAlignment="Left">
+                                            <TextBlock Text="{Binding TrangThai}" Foreground="{Binding TrangThai, Converter={StaticResource StatusBrushConverter}}" FontWeight="Bold" FontSize="12"/>
+                                        </Border>
+                                        <TextBlock Grid.Column="1" Text="{Binding SoLuong, StringFormat='{}{0:N0} lượt'}" FontWeight="Bold" FontSize="13" Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <!-- Column 3: Blood Bag Status Breakdown -->
+                <Border Grid.Column="2" Style="{StaticResource CardStyle}" Margin="10,0,0,0">
+                    <StackPanel>
+                        <DockPanel Margin="0,0,0,16">
+                            <Border Width="4" Height="16" Background="{StaticResource WarningBrush}" CornerRadius="2" Margin="0,0,8,0" DockPanel.Dock="Left"/>
+                            <TextBlock Text="TÌNH TRẠNG KHO TÚI MÁU" FontSize="14" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+                        </DockPanel>
+
+                        <ItemsControl ItemsSource="{Binding Summary.TrangThaiTuiMauStats}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,5,0,7">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Border Grid.Column="0" Background="{Binding TrangThai, Converter={StaticResource StatusBrushConverter}, ConverterParameter=Background}" 
+                                                BorderBrush="{Binding TrangThai, Converter={StaticResource StatusBrushConverter}, ConverterParameter=Border}"
+                                                BorderThickness="1"
+                                                CornerRadius="5" Padding="10,4" HorizontalAlignment="Left">
+                                            <TextBlock Text="{Binding TrangThai}" Foreground="{Binding TrangThai, Converter={StaticResource StatusBrushConverter}}" FontWeight="Bold" FontSize="12"/>
+                                        </Border>
+                                        <TextBlock Grid.Column="1" Text="{Binding SoLuong, StringFormat='{}{0:N0} túi'}" FontWeight="Bold" FontSize="13" Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- BOTTOM SECTION: QUICK LISTS (2 Columns) -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.1*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Active Campaigns Quick List -->
+                <Border Grid.Column="0" Style="{StaticResource CardStyle}" Margin="0,0,10,0">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,14">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border Width="4" Height="16" Background="{StaticResource SecondaryBrush}" CornerRadius="2" Margin="0,0,8,0"/>
+                                <TextBlock Text="ĐỢT HIẾN MÁU ĐANG &amp; SẮP DIỄN RA" FontSize="14" FontWeight="Bold" Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <Button Content="Xem tất cả" Style="{StaticResource SecondaryButton}" Padding="10,5" FontSize="12" HorizontalAlignment="Right"
+                                    Command="{Binding NavigateCommand}" CommandParameter="DotHienMau"/>
+                        </Grid>
+                        <DataGrid ItemsSource="{Binding Summary.DotHienDangDienRaList}" Style="{StaticResource ModernDataGrid}" MaxHeight="240">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Mã Đợt" Binding="{Binding MaDot}" Width="95" FontWeight="SemiBold"/>
+                                <DataGridTextColumn Header="Tên Đợt Hiến Máu" Binding="{Binding TenDot}" Width="*" FontWeight="SemiBold"/>
+                                <DataGridTextColumn Header="Thời Gian" Binding="{Binding ThoiGianDisplay}" Width="150" Foreground="{StaticResource TextSecondaryBrush}"/>
+                                <DataGridTemplateColumn Header="Trạng Thái" Width="120">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Border Background="{Binding TrangThai, Converter={StaticResource StatusBrushConverter}, ConverterParameter=Background}" 
+                                                    BorderBrush="{Binding TrangThai, Converter={StaticResource StatusBrushConverter}, ConverterParameter=Border}"
+                                                    BorderThickness="1" CornerRadius="4" Padding="8,3" HorizontalAlignment="Center">
+                                                <TextBlock Text="{Binding TrangThai}" Foreground="{Binding TrangThai, Converter={StaticResource StatusBrushConverter}}" FontSize="12" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                            </Border>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Expiring Blood Bags Warning List -->
+                <Border Grid.Column="1" Style="{StaticResource CardStyle}" Margin="10,0,0,0">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,14">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Path Data="{StaticResource IconWarning}" Fill="{StaticResource WarningBrush}" Width="16" Height="16" Stretch="Uniform" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="CẢNH BÁO: TÚI MÁU SẮP HẾT HẠN (≤ 7 NGÀY)" FontSize="14" FontWeight="Bold" Foreground="{StaticResource WarningBrush}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <Button Content="Quản lý kho" Style="{StaticResource SecondaryButton}" Padding="10,5" FontSize="12" HorizontalAlignment="Right"
+                                    Command="{Binding NavigateCommand}" CommandParameter="TuiMau"/>
+                        </Grid>
+                        <DataGrid ItemsSource="{Binding Summary.TuiMauSapHetHanList}" Style="{StaticResource ModernDataGrid}" MaxHeight="240">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Mã Túi" Binding="{Binding MaTui}" Width="100" FontWeight="SemiBold"/>
+                                <DataGridTextColumn Header="Nhóm Máu" Binding="{Binding NhomMauDayDu}" Width="85" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}"/>
+                                <DataGridTextColumn Header="Thể Tích" Binding="{Binding TheTich, StringFormat='{}{0} ml'}" Width="85"/>
+                                <DataGridTextColumn Header="Hạn Sử Dụng" Binding="{Binding HanSuDungDisplay}" Width="105" FontWeight="SemiBold" Foreground="{StaticResource WarningBrush}"/>
+                                <DataGridTemplateColumn Header="Trạng Thái" Width="*">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Border Background="#FEF3C7" BorderBrush="#FDE68A" BorderThickness="1" CornerRadius="4" Padding="8,3" HorizontalAlignment="Center">
+                                                <TextBlock Text="Cần dùng sớm" Foreground="#B45309" FontSize="12" FontWeight="Bold" HorizontalAlignment="Center"/>
+                                            </Border>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+
+            </Grid>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
